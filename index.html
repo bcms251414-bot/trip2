@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>여행 과학자의 바다 탐사 노선도</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700&family=Nanum+Gothic+Coding&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --line-1: #003366; /* 1일차: 남색 */
+            --line-2: #2ecc71; /* 2일차: 초록 */
+            --line-3: #e67e22; /* 3일차: 오렌지 */
+            --line-4: #9b59b6; /* 4일차: 보라 */
+            --bg: #f4f7f6;
+            --text: #2d3436;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .guide-container {
+            max-width: 1000px;
+            width: 100%;
+            background: #fff;
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .header h1 {
+            font-size: 36px;
+            color: var(--line-1);
+            margin-bottom: 10px;
+        }
+
+        .subway-map {
+            position: relative;
+            padding-left: 50px;
+        }
+
+        .line-section {
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .line-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .line-badge {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* 지하철 선 */
+        .track {
+            position: absolute;
+            left: 20px;
+            top: 60px;
+            bottom: 0;
+            width: 8px;
+            z-index: 1;
+        }
+
+        .stations {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .station {
+            display: flex;
+            align-items: flex-start;
+            gap: 30px;
+        }
+
+        .station-dot {
+            width: 24px;
+            height: 24px;
+            background: #fff;
+            border: 5px solid;
+            border-radius: 50%;
+            margin-top: 5px;
+            flex-shrink: 0;
+        }
+
+        .time {
+            font-family: 'Nanum Gothic Coding', monospace;
+            font-weight: 700;
+            color: #636e72;
+            min-width: 120px;
+            font-size: 18px;
+            padding-top: 5px;
+        }
+
+        .info {
+            background: #f9f9f9;
+            padding: 15px 25px;
+            border-radius: 15px;
+            flex-grow: 1;
+            transition: transform 0.2s;
+        }
+
+        .info:hover {
+            transform: translateX(10px);
+            background: #fff;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .info h4 {
+            margin: 0 0 5px 0;
+            font-size: 20px;
+            color: #2d3436;
+        }
+
+        .info p {
+            margin: 0;
+            font-size: 16px;
+            color: #636e72;
+        }
+
+        .scientist-note {
+            font-size: 14px;
+            color: #FF7F50;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        /* 호선별 색상 */
+        .line-1-color { background-color: var(--line-1); }
+        .line-1-border { border-color: var(--line-1); }
+        
+        .line-2-color { background-color: var(--line-2); }
+        .line-2-border { border-color: var(--line-2); }
+
+        .line-3-color { background-color: var(--line-3); }
+        .line-3-border { border-color: var(--line-3); }
+
+        .line-4-color { background-color: var(--line-4); }
+        .line-4-border { border-color: var(--line-4); }
+
+    </style>
+</head>
+<body>
+
+<div class="guide-container">
+    <div class="header">
+        <h1>🌊 바다 탐사 타임라인 (Subway Style)</h1>
+        <p>여행 과학자가 설계한 정시 도착, 정시 휴식 가이드</p>
+    </div>
+
+    <div class="subway-map">
+        
+        <!-- Day 1 Line -->
+        <div class="line-section">
+            <div class="line-title">
+                <div class="line-badge line-1-color">1</div>
+                <span>1호선: 진입과 설렘 (이동 및 정착)</span>
+            </div>
+            <div class="track line-1-color"></div>
+            <div class="stations">
+                <div class="station">
+                    <div class="time">09:00 - 09:30</div>
+                    <div class="station-dot line-1-border"></div>
+                    <div class="info">
+                        <h4>출발 기지 (집)</h4>
+                        <p>차량 점검 및 최종 보급품 확인</p>
+                    </div>
+                </div>
+                <div class="station">
+                    <div class="time">11:30 - 12:30</div>
+                    <div class="station-dot line-1-border"></div>
+                    <div class="info">
+                        <h4>휴게소 환승 스테이션</h4>
+                        <p>지역 특산물 간식 섭취 (포도당 충전)</p>
+                        <div class="scientist-note">※ 추천 메뉴: 가평 잣샌드, 횡성 한우 핫바</div>
+                    </div>
+                </div>
+                <div class="station">
+                    <div class="time">15:00 - 16:30</div>
+                    <div class="station-dot line-1-border"></div>
+                    <div class="info">
+                        <h4>바다 관문 스테이션</h4>
+                        <p>숙소 체크인 및 해변 산책</p>
+                    </div>
+                </div>
+                <div class="station">
+                    <div class="time">18:00 - 20:00</div>
+                    <div class="station-dot line-1-border"></div>
+                    <div class="info">
+                        <h4>선셋 디너 광장</h4>
+                        <p>해산물 모둠 및 제철 회 석식</p>
+                        <div class="scientist-note">※ 과학적 포인트: 선셋의 붉은 파장은 식욕을 돋웁니다.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day 2 Line -->
+        <div class="line-section">
+            <div class="line-title">
+                <div class="line-badge line-2-color">2</div>
+                <span>2호선: 관찰과 교육 (생태 탐험)</span>
+            </div>
+            <div class="track line-2-color"></div>
+            <div class="stations">
+                <div class="station">
+                    <div class="time">10:00 - 12:00</div>
+                    <div class="station-dot line-2-border"></div>
+                    <div class="info">
+                        <h4>해양 생태 실험실 (수산시장)</h4>
+                        <p>지역 수산시장 탐방 및 점심 식재료 구입</p>
+                    </div>
+                </div>
+                <div class="station">
+                    <div class="time">14:00 - 16:00</div>
+                    <div class="station-dot line-2-border"></div>
+                    <div class="info">
+                        <h4>백색소음 정거장 (오션뷰 카페)</h4>
+                        <p>파도 소리를 통한 스트레스 호르몬 수치 저감 시간</p>
+                    </div>
+                </div>
+                <div class="station">
+                    <div class="time">16:00 - 18:00</div>
+                    <div class="station-dot line-2-border"></div>
+                    <div class="info">
+                        <h4>모래사장 액티비티 스테이션</h4>
+                        <p>해변 물놀이 및 모래성 쌓기 (신체 활동)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day 3 Line -->
+        <div class="line-section">
+            <div class="line-title">
+                <div class="line-badge line-3-color">3</div>
+                <span>3호선: 몰입과 풍미 (절정의 휴식)</span>
+            </div>
+            <div class="track line-3-color"></div>
+            <div class="stations">
+                <div class="station">
+                    <div class="time">11:00 - 13:00</div>
+                    <div class="station-dot line-3-border"></div>
+                    <div class="info">
+                        <h4>로컬 푸드 가든 (맛집 탐방)</h4>
+                        <p>지역 노포 식당에서 즐기는 현지의 맛</p>
+                    </div>
+                </div>
+                <div class="station">
+                    <div class="time">14:00 - 17:00</div>
+                    <div class="station-dot line-3-border"></div>
+                    <div class="info">
+                        <h4>시크릿 비치 센터</h4>
+                        <p>가족만의 조용한 해변 릴랙스 타임</p>
+                    </div>
+                </div>
+                <div class="station">
+                    <div class="time">18:30 - 21:00</div>
+                    <div class="station-dot line-3-border"></div>
+                    <div class="info">
+                        <h4>화학 반응 스테이션 (바비큐)</h4>
+                        <p>직화 구이를 통한 마이야르 반응의 정점 경험</p>
+                        <div class="scientist-note">※ 최적 온도: 숯불의 은은한 원적외선을 활용하세요.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day 4 Line -->
+        <div class="line-section">
+            <div class="line-title">
+                <div class="line-badge line-4-color">4</div>
+                <span>4호선: 회복과 귀환 (마무리)</span>
+            </div>
+            <div class="track line-4-color"></div>
+            <div class="stations">
+                <div class="station">
+                    <div class="time">09:30 - 11:00</div>
+                    <div class="station-dot line-4-border"></div>
+                    <div class="info">
+                        <h4>디톡스 정거장</h4>
+                        <p>해물 뚝배기 또는 황태 해장국으로 신진대사 정상화</p>
+                    </div>
+                </div>
+                <div class="station">
+                    <div class="time">11:30 - 13:00</div>
+                    <div class="station-dot line-4-border"></div>
+                    <div class="info">
+                        <h4>메모리 저장소 (기념품 샵)</h4>
+                        <p>여행을 추억할 수 있는 지역 기념품 구입</p>
+                    </div>
+                </div>
+                <div class="station">
+                    <div class="time">16:00</div>
+                    <div class="station-dot line-4-border"></div>
+                    <div class="info">
+                        <h4>종착역 (Home)</h4>
+                        <p>안전한 귀가 및 여행 데이터 정리 (사진 공유)</p>
+                    </div>
+                </div>
+            </div>F
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
